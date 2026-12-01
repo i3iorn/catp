@@ -1376,6 +1376,30 @@ direction        00
 wire             2112001000123456781010005ac0ec43bb9959c5af
 wire_len         21
 
+# reject: record format 0x00
+kind             reject_datagram
+fault            framing_format_zero
+device_secret    000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+sender_id        12345678
+receiver_sender  12345678
+receiver_epoch   13281250
+configured_cipher 01
+direction        00
+wire             2112001000123456780001015aea995b3568e5bb2d
+wire_len         21
+
+# reject: record schema_version 0x00
+kind             reject_datagram
+fault            framing_schema_version_zero
+device_secret    000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+sender_id        12345678
+receiver_sender  12345678
+receiver_epoch   13281250
+configured_cipher 01
+direction        00
+wire             2112001000123456780100015a1dfbb0fde86bf2d5
+wire_len         21
+
 # reject: parse ends past the payload boundary
 kind             reject_datagram
 fault            framing_past_boundary

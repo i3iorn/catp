@@ -964,12 +964,15 @@ payload.
 **Vendor control types (`0x18`-`0x1F`)** are record-framed. The payload is a
 single record (Section 6.4): a 24-bit `format | schema_version | size` header
 followed by `size` bytes of body, with no trailing bytes. This puts vendor
-control types on exactly the footing of vendor data types. The receiver
-validates the framing by the same rules (Section 6.4.4), reads `format` and
-`schema_version` against the same out-of-band layout registry (Section 6.4.2.1),
-and applies the same skip rule to unknown `(format, schema_version)` pairs
-(Section 6.4.4). Because a vendor control payload permits exactly one record,
-skipping that record discards the whole datagram, and the two rules coincide.
+control types on exactly the footing of vendor data types. A receiver that
+does not implement the vendor type rejects the datagram outright at the
+`msg_type` check (Section 7.4, step 3) -- it never reaches record-level
+parsing, so Section 6's MUST to reject unimplemented types governs it. A
+receiver that does implement the type validates the single record by the
+same rules (Section 6.4.4) and reads `format` and `schema_version` against
+the same out-of-band layout registry (Section 6.4.2.1). Because a vendor
+control payload permits exactly one record, skipping that record discards
+the whole datagram, so the skip rule and rejection coincide in effect.
 Field semantics remain out of band, as for any record.
 
 Because `datagram_offset` is a header field (Section 4.1), control payloads
@@ -2225,9 +2228,14 @@ implementation accompanying this document publishes them as
   application output, confirming must-ignore behaviour (Section 4.2).
 - Framing faults, one per rejection clause of Section 6.4.4: a payload shorter
   than 3 bytes; a trailing fragment of fewer than 3 bytes; a `size` overrunning
-  the payload; a `size` of 0; a parse ending past the payload boundary; records
-  an `EVENT` carrying two records. Plus a record whose `size` disagrees with a
-  fixed-width `(format, schema_version)` pair.
+  the payload; a `size` of 0; a parse ending past the payload boundary; a
+  record with `format` `0x00`; a record with `schema_version` `0x00`; records
+  an `EVENT` carrying two records.
+- An **accepted** datagram in which one record's `size` disagrees with the
+  fixed body width of its `(format, schema_version)` pair (Section 6.4.4):
+  the datagram itself is accepted, the mismatched record is skipped, and the
+  remaining records are delivered -- a record-level discard, not a datagram
+  rejection.
 - A boundary set: `datagram_offset` at `0` and at `524287`, first datagram of a
   new epoch, `size` at 1 and at 4095, and a datagram from the preceding epoch
   arriving after an epoch change.

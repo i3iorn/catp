@@ -64,7 +64,13 @@ informational fields without becoming a breaking change).
   `direction` (`"00"` = node-to-collector, `"01"` = collector-to-node,
   §9.2.4), `cipher_id` (hex, §8.1), `msg_type` (hex), `offset` (integer,
   `datagram_offset`), `wire` (hex, the full UDP payload), `wire_len`
-  (integer, byte length of `wire`).
+  (integer, byte length of `wire`); and, on the fixed-width vector,
+  `layout` (hex, the `(format, schema_version)` pair the receiver holds)
+  plus `fixed_width` (integer, that layout's fixed body width in bytes) —
+  both are **semantic inputs**, not informational extras: the IUT must
+  configure its receiver to hold that layout at that width, because the
+  expected outcome (the undersized record skipped, the rest delivered,
+  §6.4.4) depends on the receiver's width configuration.
 
   The IUT must decode `wire` as a datagram from `sender_id` under
   `device_secret`/`cipher_id`, treating `epoch_id` as the receiver's current

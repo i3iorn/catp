@@ -898,6 +898,36 @@ fn main() {
         "framing_size_zero",
         &rx,
     );
+    // The 6.4.4 clause 5 fault: `format` `0x00` (and `schema_version` `0x00`,
+    // same mechanism) is never valid. A second vector covers schema_version.
+    reject_datagram(
+        &mut json,
+        "reject: record format 0x00",
+        &s,
+        &authentic_with_payload(
+            &s,
+            &msg_base,
+            epoch,
+            n2c,
+            &body(&[&[0x00, 0x01, 0x01], &[0x5a]]),
+        ),
+        "framing_format_zero",
+        &rx,
+    );
+    reject_datagram(
+        &mut json,
+        "reject: record schema_version 0x00",
+        &s,
+        &authentic_with_payload(
+            &s,
+            &msg_base,
+            epoch,
+            n2c,
+            &body(&[&[0x01, 0x00, 0x01], &[0x5a]]),
+        ),
+        "framing_schema_version_zero",
+        &rx,
+    );
     reject_datagram(
         &mut json,
         "reject: parse ends past the payload boundary",
