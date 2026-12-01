@@ -645,7 +645,7 @@ pub fn epoch_offset_at(unix_secs: u64, nanos: u32) -> u32 {
 
 /// Reconstruct the full epoch from 4 transmitted bits (PROTOCOL.md 9.3).
 ///
-/// Candidates are `{local - 1, local}`; the one whose low 2 bits match wins.
+/// Candidates are `{local - 1, local}`; the one whose low 4 bits match wins.
 /// Returns `None` when neither matches, which is the out-of-window case.
 pub fn reconstruct_epoch(local_epoch: u32, epoch_low: u8) -> Option<u32> {
     let low = epoch_low & 0x0F;
@@ -840,15 +840,15 @@ impl RateLimit {
 /// authenticated traffic from a real peer ever reaches it.
 ///
 /// It is worth being explicit about what this placement does *not* give you.
-/// Section 8.1.1 justifies the 4-byte tag of `cipher_id` 0x04 by a forgery-rate
-/// argument -- "each attempt is a datagram the receiver counts" -- but a
-/// forged datagram fails step 7 and therefore never reaches this limiter, so
-/// nothing here bounds an attacker's *attempt* rate against a known
-/// `sender_id`. The two requirements (Section 7.4's no-state-before-auth MUST,
-/// and Section 8.1.1's forgery-rate MUST) cannot both be literally satisfied
-/// by one post-authentication counter, and this implementation follows the
-/// explicit MUST over the informal justification. See the tracking issue for
-/// the spec question this raises.
+/// Section 8.1.1 says this outright: "The rate limit does not bound forgery
+/// attempts ... A blind forger's attempt rate is therefore bounded only by
+/// the receiver's pre-MAC filtering and MAC throughput." A forged datagram
+/// fails step 7 and therefore never reaches this limiter, so nothing here
+/// bounds an attacker's *attempt* rate against a known `sender_id` -- the
+/// limiter bounds only authenticated traffic, which is what Section 10.3
+/// asks it to bound. An operator wanting a pre-MAC attempt-rate bound for a
+/// known `sender_id` needs that at the pre-authentication filter layer
+/// (Section 7.4, steps 1-6), not in this token bucket.
 #[derive(Debug, Clone)]
 pub struct InboundLimiter {
     per_sec: u32,

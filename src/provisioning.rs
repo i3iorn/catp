@@ -22,7 +22,10 @@
 //! device_secret 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
 //! cipher_id     04
 //! layout        01 01
-//! layout        02 03
+//! layout        02 03 [width]
+//!                third field optional: a decimal fixed body width in
+//!                bytes (PROTOCOL.md 6.4.4); format and schema_version
+//!                are hex, as everywhere in the bundle.
 //! ```
 
 use crate::layout::Layout;
@@ -178,6 +181,9 @@ impl Bundle {
                         .next()
                         .ok_or_else(|| bad("layout line needs a schema_version byte"))?;
                     // The third field is the optional fixed body width.
+                    // Textual convention: `format` and `schema_version` are
+                    // two hex digits; the width is a decimal byte count
+                    // (widths are compared as integers, not names).
                     let fixed_width = match parts.next() {
                         Some(w) => {
                             let w = w
