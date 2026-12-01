@@ -29,7 +29,7 @@ fuzz_target!(|data: &[u8]| {
         sender_id: 0x1234_5678,
         secret: DeviceSecret::new(seed_secret()),
         cipher: CipherId::HmacSha256T64,
-        layouts: (1u8..=6).flat_map(|f| (0u8..=255).map(move |s| (f, s))).collect(),
+        layouts: (1u8..=6).flat_map(|f| (0u8..=255).map(move |s| Layout::new(f, s))).collect(),
         inbound_rate_limit: None,
     };
     let mut window = ReplayWindow::one_second();
