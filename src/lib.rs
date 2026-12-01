@@ -287,6 +287,13 @@ pub enum Error {
     /// SHOULD, for the 4-byte tag). Refused at provisioning time rather than
     /// left to be discovered under attack.
     CipherRequiresRateLimit(u8),
+    /// A peer's `layouts` named the same `(format, schema_version)` pair
+    /// more than once, so the receiver's per-record size check (PROTOCOL.md
+    /// 6.4.4) would be ambiguous -- a `fixed_width: None` entry shadows any
+    /// width bound. Refused at `PeerState` construction.
+    ConflictingLayout {
+        pair: (u8, u8),
+    },
     /// A caller-supplied output buffer was shorter than the tag (or the
     /// encoded datagram) the operation needed. `have`/`need` are byte counts
     /// (issue #83: the slice-out encode/MAC paths report this instead of

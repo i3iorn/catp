@@ -161,9 +161,22 @@ impl PeerState<DEFAULT_WINDOW_WORDS> {
     /// `config.inbound_rate_limit` is `None`. This is the "deployments MUST
     /// NOT select it where that limit cannot be enforced" half of Section
     /// 8.1.1, checked at the one place that can actually enforce it.
+    ///
+    /// Also fails with [`Error::ConflictingLayout`] if `config.layouts`
+    /// lists the same `(format, schema_version)` pair twice: a later entry
+    /// with `fixed_width: None` would silently widen the earlier one and
+    /// defeat the per-record size check of PROTOCOL.md 6.4.4, so the
+    /// configuration is refused rather than ambiguously applied.
     pub fn new(config: PeerConfig) -> Result<Self, Error> {
         if config.cipher.requires_inbound_rate_limit() && config.inbound_rate_limit.is_none() {
             return Err(Error::CipherRequiresRateLimit(config.cipher as u8));
+        }
+        for (i, a) in config.layouts.iter().enumerate() {
+            for b in &config.layouts[i + 1..] {
+                if a.pair() == b.pair() {
+                    return Err(Error::ConflictingLayout { pair: a.pair() });
+                }
+            }
         }
         let limiter = config.inbound_rate_limit.map(InboundLimiter::new);
         Ok(Self {
@@ -496,7 +509,12 @@ impl NodeClock {
             return Err(Error::TimeRollback { asserted, floor });
         }
         self.correction = asserted - raw_now;
-        self.last_epoch = (asserted / EPOCH_SECS as i64) as u32;
+        // An out-of-range assertion (an epoch number beyond u32) must be
+        // rejected, not truncated: `as u32` would wrap a huge asserted time
+        // into a small epoch number and *lower* the persisted floor -- the
+        // rollback the check above exists to prevent.
+        self.last_epoch = u32::try_from(asserted / EPOCH_SECS as i64)
+            .map_err(|_| Error::TimeRollback { asserted, floor })?;
         self.valid = true;
         self.request_backoff = TIME_REQUEST_BASE_SECS;
         Ok(())
@@ -820,6 +838,41 @@ mod tests {
         // Damage is bounded: the node is in a stale epoch (a DoS against
         // itself), but no epoch below its persisted floor.
         assert!(clk.now(0).unwrap() > floor);
+    }
+
+    #[test]
+    fn out_of_range_time_announce_is_rejected_not_truncated() {
+        // An asserted time whose epoch number does not fit u32 must be
+        // rejected outright: truncating it (`as u32`) wraps into a *small*
+        // epoch number and lowers the persisted floor -- the exact rollback
+        // Rule 3 exists to prevent.
+        let mut clk = NodeClock::clockless(1000);
+        let too_big = (u32::MAX as i64 + 1) * EPOCH_SECS as i64;
+        assert!(clk.accept_time_announce(too_big, 0).is_err());
+        assert_eq!(clk.last_epoch(), 1000, "the floor must not move");
+    }
+
+    #[test]
+    fn duplicate_layout_pairs_are_rejected() {
+        // A second entry for the same (format, schema_version) pair -- in
+        // particular one with fixed_width: None -- would widen the first and
+        // defeat the PROTOCOL.md 6.4.4 size check. Refuse the configuration.
+        let mut c = cfg(1);
+        c.layouts = vec![Layout::with_fixed_width(2, 3, 8), Layout::new(2, 3)];
+        assert_eq!(
+            PeerState::new(c).err(),
+            Some(Error::ConflictingLayout { pair: (2, 3) })
+        );
+        let mut c = cfg(1);
+        c.layouts = vec![Layout::new(2, 3), Layout::with_fixed_width(2, 3, 8)];
+        assert!(PeerState::new(c).is_err());
+        // A same-pair entry with an identical width is still a duplicate.
+        let mut c = cfg(1);
+        c.layouts = vec![
+            Layout::with_fixed_width(2, 3, 8),
+            Layout::with_fixed_width(2, 3, 8),
+        ];
+        assert!(PeerState::new(c).is_err());
     }
 
     // ------------------------------------------------------------- Stats (#36)
