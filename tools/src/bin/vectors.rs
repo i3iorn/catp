@@ -86,7 +86,8 @@ fn accept_fixed_width(
     let wire = dg
         .encode(secret, epoch, dir, 65535)
         .expect("vector must encode");
-    let key = secret.epoch_key(dg.sender_id, epoch, dir);
+    let cipher = CipherId::from_u8(dg.cipher_id).expect("vector cipher implemented");
+    let key = secret.epoch_key(dg.sender_id, epoch, dir, cipher);
     let auth_header = dg.auth_header(epoch);
     println!("# {name}");
     println!("kind         accept");
@@ -146,7 +147,8 @@ fn accept_cross(
     let wire = dg
         .encode(secret, enc_epoch, dir, 65535)
         .expect("vector must encode");
-    let key = secret.epoch_key(dg.sender_id, enc_epoch, dir);
+    let cipher = CipherId::from_u8(dg.cipher_id).expect("vector cipher implemented");
+    let key = secret.epoch_key(dg.sender_id, enc_epoch, dir, cipher);
     let auth_header = dg.auth_header(enc_epoch);
     println!("# {name}");
     println!("kind         accept");
@@ -296,7 +298,7 @@ fn authentic_with_payload(
     payload: &[u8],
 ) -> Vec<u8> {
     let cipher = CipherId::from_u8(d.cipher_id).expect("vector cipher implemented");
-    let key = secret.epoch_key(d.sender_id, epoch, dir);
+    let key = secret.epoch_key(d.sender_id, epoch, dir, cipher);
     let mut signed = Vec::new();
     signed.extend_from_slice(&d.auth_header(epoch));
     signed.extend_from_slice(payload);
@@ -894,6 +896,36 @@ fn main() {
             &body(&[&[0x10, 0x10, 0x00], &[0x5a]]),
         ),
         "framing_size_zero",
+        &rx,
+    );
+    // The 6.4.4 clause 5 fault: `format` `0x00` (and `schema_version` `0x00`,
+    // same mechanism) is never valid. A second vector covers schema_version.
+    reject_datagram(
+        &mut json,
+        "reject: record format 0x00",
+        &s,
+        &authentic_with_payload(
+            &s,
+            &msg_base,
+            epoch,
+            n2c,
+            &body(&[&[0x00, 0x01, 0x01], &[0x5a]]),
+        ),
+        "framing_format_zero",
+        &rx,
+    );
+    reject_datagram(
+        &mut json,
+        "reject: record schema_version 0x00",
+        &s,
+        &authentic_with_payload(
+            &s,
+            &msg_base,
+            epoch,
+            n2c,
+            &body(&[&[0x01, 0x00, 0x01], &[0x5a]]),
+        ),
+        "framing_schema_version_zero",
         &rx,
     );
     reject_datagram(

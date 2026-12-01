@@ -22,7 +22,10 @@
 //! device_secret 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
 //! cipher_id     04
 //! layout        01 01
-//! layout        02 03
+//! layout        02 03 [width]
+//!                third field optional: a decimal fixed body width in
+//!                bytes (PROTOCOL.md 6.4.4); format and schema_version
+//!                are hex, as everywhere in the bundle.
 //! ```
 
 use crate::layout::Layout;
@@ -115,10 +118,16 @@ impl Bundle {
         out.push('\n');
         out.push_str(&format!("cipher_id     {:02x}\n", self.cipher_id));
         for layout in &self.layouts {
-            out.push_str(&format!(
-                "layout        {:02x} {:02x}\n",
-                layout.format, layout.schema_version
-            ));
+            match layout.fixed_width {
+                Some(w) => out.push_str(&format!(
+                    "layout        {:02x} {:02x} {w}\n",
+                    layout.format, layout.schema_version
+                )),
+                None => out.push_str(&format!(
+                    "layout        {:02x} {:02x}\n",
+                    layout.format, layout.schema_version
+                )),
+            }
         }
         out
     }
@@ -172,11 +181,21 @@ impl Bundle {
                         .next()
                         .ok_or_else(|| bad("layout line needs a schema_version byte"))?;
                     // The third field is the optional fixed body width.
+                    // Textual convention: `format` and `schema_version` are
+                    // two hex digits; the width is a decimal byte count
+                    // (widths are compared as integers, not names).
                     let fixed_width = match parts.next() {
-                        Some(w) => Some(
-                            w.parse::<u16>()
-                                .map_err(|_| bad("layout fixed_width is not a valid number"))?,
-                        ),
+                        Some(w) => {
+                            let w = w
+                                .parse::<u16>()
+                                .map_err(|_| bad("layout fixed_width is not a valid number"))?;
+                            if w == 0 {
+                                return Err(bad(
+                                    "layout fixed_width of 0 is unsatisfiable (a record's size must be at least 1)",
+                                ));
+                            }
+                            Some(w)
+                        }
                         None => None,
                     };
                     if parts.next().is_some() {
@@ -404,6 +423,20 @@ mod tests {
             ..sample()
         };
         assert_eq!(Bundle::parse(&b.to_text()).unwrap(), b);
+    }
+
+    #[test]
+    fn fixed_width_layouts_round_trip_through_text() {
+        let b = Bundle {
+            layouts: vec![
+                Layout::with_fixed_width(0x02, 0x03, 8),
+                Layout::new(0x04, 0x01),
+            ],
+            ..sample()
+        };
+        let parsed = Bundle::parse(&b.to_text()).unwrap();
+        assert_eq!(parsed, b, "the emitted width must survive the round trip");
+        assert_eq!(parsed.layouts[0].fixed_width, Some(8));
     }
 
     #[test]

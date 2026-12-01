@@ -359,7 +359,9 @@ impl Datagram {
             });
         }
         let plen = self.payload_into(&mut out[HEADER_LEN..HEADER_LEN + self.payload_len()])?;
-        let key = secret.epoch_key(self.sender_id, epoch_id, dir);
+        let cipher =
+            CipherId::from_u8(self.cipher_id).ok_or(Error::CipherUnimplemented(self.cipher_id))?;
+        let key = secret.epoch_key(self.sender_id, epoch_id, dir, cipher);
         out[..HEADER_LEN].copy_from_slice(&self.header_bytes());
         // The payload just written lives in `out`; authenticating header image
         // plus payload in place is what `mac_parts` exists for (issue #83).
@@ -688,7 +690,7 @@ pub fn decode<const WORDS: usize>(
         records: Vec::new(),
         raw: Vec::new(),
     };
-    let key = peer.secret.epoch_key(sender_id, epoch_id, dir);
+    let key = peer.secret.epoch_key(sender_id, epoch_id, dir, cipher);
     let mut signed = Vec::with_capacity(13 + payload.len());
     signed.extend_from_slice(&out.auth_header(epoch_id));
     signed.extend_from_slice(payload);
@@ -726,6 +728,13 @@ pub fn decode<const WORDS: usize>(
         validate_series(payload, datagram_offset)?;
         out.raw = payload.to_vec();
     } else {
+        // Control types (PROTOCOL.md 6.7): EPOCH_ANNOUNCE is exactly 4
+        // bytes, HEARTBEAT empty, CAPABILITY_ADVERTISE must match its own
+        // count fields. Control::parse enforces those length MUSTs (7.4
+        // step 9: framing "against the fixed layout for a control type");
+        // without it, decode() alone would accept a 2-byte EPOCH_ANNOUNCE a
+        // conforming receiver must reject.
+        Control::parse(mt, payload)?;
         out.raw = payload.to_vec();
     }
 
@@ -927,6 +936,61 @@ mod tests {
             Record::decode(&schema_zero).unwrap_err(),
             Error::Framing("schema_version 0x00 is invalid")
         );
+    }
+
+    /// PROTOCOL.md 7.4 step 9: a control payload must frame against the
+    /// fixed layout for its type (PROTOCOL.md 6.7) -- EPOCH_ANNOUNCE is
+    /// exactly 4 bytes, HEARTBEAT empty, CAPABILITY_ADVERTISE consistent
+    /// with its own counts. decode() enforces these now, not just
+    /// Control::parse.
+    #[test]
+    fn control_payload_with_wrong_length_is_rejected() {
+        let p = peer();
+        for bad_body in [&[][..], &[1u8][..], &[1u8, 2, 3][..], &[0u8; 5]] {
+            let dg = Datagram::control(
+                MsgType::EpochAnnounce,
+                CipherId::HmacSha256T32,
+                p.sender_id,
+                EPOCH,
+                7,
+                bad_body,
+            )
+            .unwrap();
+            let wire = dg
+                .encode(
+                    &p.secret,
+                    EPOCH,
+                    Direction::NodeToCollector,
+                    MAX_DATAGRAM_IPV4,
+                )
+                .unwrap();
+            let mut w = ReplayWindow::one_second();
+            assert!(
+                decode(&wire, &p, EPOCH, Direction::NodeToCollector, &mut w).is_err(),
+                "EPOCH_ANNOUNCE body of {} bytes must be rejected",
+                bad_body.len()
+            );
+        }
+        // A correct 4-byte EPOCH_ANNOUNCE still decodes.
+        let dg = Datagram::control(
+            MsgType::EpochAnnounce,
+            CipherId::HmacSha256T32,
+            p.sender_id,
+            EPOCH,
+            7,
+            &[0, 0, 0, 42],
+        )
+        .unwrap();
+        let wire = dg
+            .encode(
+                &p.secret,
+                EPOCH,
+                Direction::NodeToCollector,
+                MAX_DATAGRAM_IPV4,
+            )
+            .unwrap();
+        let mut w = ReplayWindow::one_second();
+        assert!(decode(&wire, &p, EPOCH, Direction::NodeToCollector, &mut w).is_ok());
     }
 
     /// PROTOCOL.md 14.2: "A record whose `schema_version` is swapped for

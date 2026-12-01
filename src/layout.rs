@@ -25,8 +25,12 @@ impl Layout {
     }
 
     /// A layout whose record bodies must always be exactly `fixed_width`
-    /// bytes (PROTOCOL.md 6.4.4).
+    /// bytes (PROTOCOL.md 6.4.4). Panics (debug builds) on `fixed_width`
+    /// of 0: no record can satisfy it (record `size` of 0 is itself a
+    /// §6.4.4 rejection), so the pair's records would all be silently
+    /// skipped.
     pub const fn with_fixed_width(format: u8, schema_version: u8, fixed_width: u16) -> Self {
+        debug_assert!(fixed_width != 0, "fixed_width of 0 is unsatisfiable");
         Self {
             format,
             schema_version,

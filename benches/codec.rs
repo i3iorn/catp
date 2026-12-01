@@ -124,7 +124,7 @@ fn bench_decode_reject(c: &mut Criterion) {
 fn bench_epoch_key(c: &mut Criterion) {
     let s = secret();
     c.bench_function("epoch_key derivation (HKDF-Expand)", |b| {
-        b.iter(|| s.epoch_key(SENDER_ID, EPOCH, DIR))
+        b.iter(|| s.epoch_key(SENDER_ID, EPOCH, DIR, CipherId::HmacSha256T64))
     });
 }
 

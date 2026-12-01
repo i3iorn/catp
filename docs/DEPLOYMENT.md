@@ -124,7 +124,7 @@ Two things worth reading off this table:
    real work, not just adding a branch.
 2. **`epoch_key` derivation is ~63% of a `decode`'s total cost** (2.6 µs of
    4.1-4.2 µs). `decode` runs it fresh per datagram; caching it per
-   `(sender_id, epoch_id, direction)` tuple — trivial since it changes at
+   `(sender_id, cipher_id, epoch_id, direction)` tuple — trivial since it changes at
    most once per epoch per peer — is the obvious optimization the issue
    asked whether anyone needed. Nobody has implemented it, so it remains
    optimization headroom rather than a measured requirement; a receiver

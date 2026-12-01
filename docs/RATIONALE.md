@@ -108,8 +108,9 @@ than a weakening.
 The RFC 8439 construction avoids this by deriving a fresh one-time Poly1305 key
 from ChaCha20 keyed by `(epoch_key, nonce)`. Its safety therefore rests entirely
 on `(key, nonce)` never repeating. CATP already guarantees this without adding a
-wire field: `epoch_key` is unique per `(device_secret, epoch_id, direction)` by
-Section 9.2, and `datagram_offset` is unique within an epoch by Section 10.1.
+wire field: `epoch_key` is unique per `(device_secret, cipher_id, epoch_id,
+direction)` by Section 9.2, and `datagram_offset` is unique within an epoch by
+Section 10.1.
 The nonce is the offset, and the existing rules make it a nonce.
 
 This is the reason Section 10.1's prohibition on offset reuse is a correctness
