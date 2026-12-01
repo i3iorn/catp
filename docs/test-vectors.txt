@@ -11,9 +11,9 @@ direction    00
 cipher_id    01
 msg_type     04
 offset       4096
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    6106a7ee1e50496b27cf1d78055e72942c89ca5ed252e24abc76bfeafd6e81f3
 auth_header  241000100000caa7e212345678
-wire         24120010001234567802092e51c98b042e369946
+wire         24120010001234567802092e4aac441b60507ec9
 wire_len     20
 
 # NUMBER, negative, scale 0x02, tag8
@@ -25,9 +25,9 @@ direction    00
 cipher_id    01
 msg_type     04
 offset       4097
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    6106a7ee1e50496b27cf1d78055e72942c89ca5ed252e24abc76bfeafd6e81f3
 auth_header  241000100100caa7e212345678
-wire         24120010011234567802ffe75a7c16d59400742b
+wire         24120010011234567802ffe7a34dcd58c7a2b108
 wire_len     20
 
 # NUMBER, zero, scale 0x01, tag8
@@ -39,9 +39,9 @@ direction    00
 cipher_id    01
 msg_type     04
 offset       0
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    6106a7ee1e50496b27cf1d78055e72942c89ca5ed252e24abc76bfeafd6e81f3
 auth_header  241000000000caa7e212345678
-wire         241200000012345678010000b7745e0c431f492a
+wire         2412000000123456780100000a6e367c4392237d
 wire_len     20
 
 # SERIES, three readings, tag8
@@ -53,9 +53,9 @@ direction    00
 cipher_id    01
 msg_type     05
 offset       4200
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    6106a7ee1e50496b27cf1d78055e72942c89ca5ed252e24abc76bfeafd6e81f3
 auth_header  251000106800caa7e212345678
-wire         25120010681234567802092e00fa093801c20933bd17f1e05e29647f
+wire         25120010681234567802092e00fa093801c2093333161facdd7d04d2
 wire_len     28
 
 # MESSAGE, single record, tag8
@@ -67,9 +67,9 @@ direction    00
 cipher_id    01
 msg_type     01
 offset       100
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    6106a7ee1e50496b27cf1d78055e72942c89ca5ed252e24abc76bfeafd6e81f3
 auth_header  211000006400caa7e212345678
-wire         211200006412345678101002deada2337e71df645cb7
+wire         211200006412345678101002dead8a9253f9f82c9ccd
 wire_len     22
 
 # MESSAGE, three records, mixed formats, tag8
@@ -81,9 +81,9 @@ direction    00
 cipher_id    01
 msg_type     01
 offset       200
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    6106a7ee1e50496b27cf1d78055e72942c89ca5ed252e24abc76bfeafd6e81f3
 auth_header  21100000c800caa7e212345678
-wire         21120000c8123456781010010120200202033ff0030405068d7477b69085bb19
+wire         21120000c8123456781010010120200202033ff003040506564e4d5d34a777a7
 wire_len     32
 
 # EVENT, one record, tag8
@@ -95,9 +95,9 @@ direction    00
 cipher_id    01
 msg_type     02
 offset       300
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    6106a7ee1e50496b27cf1d78055e72942c89ca5ed252e24abc76bfeafd6e81f3
 auth_header  221000012c00caa7e212345678
-wire         221200012c12345678107001aae9f803fb881ab87b
+wire         221200012c12345678107001aa182db2eeb4fabd58
 wire_len     21
 
 # ALARM, one record, tag8
@@ -109,9 +109,9 @@ direction    00
 cipher_id    01
 msg_type     03
 offset       400
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    6106a7ee1e50496b27cf1d78055e72942c89ca5ed252e24abc76bfeafd6e81f3
 auth_header  231000019000caa7e212345678
-wire         231200019012345678109002bbcce14e12ad94f7019b
+wire         231200019012345678109002bbccea99bc82e41dd3eb
 wire_len     22
 
 # HEARTBEAT, empty payload, tag8
@@ -123,9 +123,9 @@ direction    00
 cipher_id    01
 msg_type     13
 offset       500
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    6106a7ee1e50496b27cf1d78055e72942c89ca5ed252e24abc76bfeafd6e81f3
 auth_header  33100001f400caa7e212345678
-wire         33120001f4123456789078167bcb188347
+wire         33120001f4123456785b982f6ef040f1df
 wire_len     17
 
 # EPOCH_ANNOUNCE, collector to node, tag8
@@ -137,9 +137,9 @@ direction    01
 cipher_id    01
 msg_type     10
 offset       600
-epoch_key    58e66d07a25f38ae5ed2f8ded867b2489076fef49dab577a0653af44ffb0c63d
+epoch_key    ad7f077644898cbbd9c53501a0795d7d0b0a48ba15e076f4acf3e5cff959b5bd
 auth_header  301000025800caa7e212345678
-wire         30120002581234567800caa7e31a27a7050999c018
+wire         30120002581234567800caa7e3db61411580e06dad
 wire_len     21
 
 # CAPABILITY_ADVERTISE, tag8
@@ -151,9 +151,9 @@ direction    00
 cipher_id    01
 msg_type     14
 offset       700
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    6106a7ee1e50496b27cf1d78055e72942c89ca5ed252e24abc76bfeafd6e81f3
 auth_header  34100002bc00caa7e212345678
-wire         34120002bc123456780102010402010102028007147da22f9623
+wire         34120002bc1234567801020104020101020251c43dd2d1ff572d
 wire_len     26
 
 # NUMBER, positive, scale 0x02, tag4
@@ -165,9 +165,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       4096
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244000100000caa7e212345678
-wire         24420010001234567802092e840548f4
+wire         24420010001234567802092e6191d6a5
 wire_len     16
 
 # NUMBER, negative, scale 0x02, tag4
@@ -179,9 +179,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       4097
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244000100100caa7e212345678
-wire         24420010011234567802ffe7b0ff0750
+wire         24420010011234567802ffe7d31502bb
 wire_len     16
 
 # NUMBER, zero, scale 0x01, tag4
@@ -193,9 +193,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       0
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244000000000caa7e212345678
-wire         2442000000123456780100003dd99ada
+wire         244200000012345678010000cb6007e4
 wire_len     16
 
 # SERIES, three readings, tag4
@@ -207,9 +207,9 @@ direction    00
 cipher_id    04
 msg_type     05
 offset       4200
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  254000106800caa7e212345678
-wire         25420010681234567802092e00fa093801c209338bbe30e1
+wire         25420010681234567802092e00fa093801c20933449dac92
 wire_len     24
 
 # MESSAGE, single record, tag4
@@ -221,9 +221,9 @@ direction    00
 cipher_id    04
 msg_type     01
 offset       100
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  214000006400caa7e212345678
-wire         214200006412345678101002dead9a1aec95
+wire         214200006412345678101002dead25914ac8
 wire_len     18
 
 # MESSAGE, three records, mixed formats, tag4
@@ -235,9 +235,9 @@ direction    00
 cipher_id    04
 msg_type     01
 offset       200
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  21400000c800caa7e212345678
-wire         21420000c8123456781010010120200202033ff003040506c00544b8
+wire         21420000c8123456781010010120200202033ff00304050684b41e15
 wire_len     28
 
 # EVENT, one record, tag4
@@ -249,9 +249,9 @@ direction    00
 cipher_id    04
 msg_type     02
 offset       300
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  224000012c00caa7e212345678
-wire         224200012c12345678107001aab64576bb
+wire         224200012c12345678107001aa464e9890
 wire_len     17
 
 # ALARM, one record, tag4
@@ -263,9 +263,9 @@ direction    00
 cipher_id    04
 msg_type     03
 offset       400
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  234000019000caa7e212345678
-wire         234200019012345678109002bbccfcb05db4
+wire         234200019012345678109002bbcc5e4022fb
 wire_len     18
 
 # HEARTBEAT, empty payload, tag4
@@ -277,9 +277,9 @@ direction    00
 cipher_id    04
 msg_type     13
 offset       500
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  33400001f400caa7e212345678
-wire         33420001f4123456784a4bf6f0
+wire         33420001f412345678ff8a7280
 wire_len     13
 
 # EPOCH_ANNOUNCE, collector to node, tag4
@@ -291,9 +291,9 @@ direction    01
 cipher_id    04
 msg_type     10
 offset       600
-epoch_key    58e66d07a25f38ae5ed2f8ded867b2489076fef49dab577a0653af44ffb0c63d
+epoch_key    fd90d694c539afe5c0d8ac3bf5a3ff3ba5007c8551c406ac84a4ff4aa60c7d5f
 auth_header  304000025800caa7e212345678
-wire         30420002581234567800caa7e3b382c845
+wire         30420002581234567800caa7e33d728adc
 wire_len     17
 
 # CAPABILITY_ADVERTISE, tag4
@@ -305,9 +305,9 @@ direction    00
 cipher_id    04
 msg_type     14
 offset       700
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  34400002bc00caa7e212345678
-wire         34420002bc123456780102010402010102025181f41e
+wire         34420002bc12345678010201040201010202f719f5ae
 wire_len     22
 
 # NUMBER, positive, scale 0x02, tag8
@@ -319,9 +319,9 @@ direction    00
 cipher_id    02
 msg_type     04
 offset       4096
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    fe95db781c725030a5a5257d66c653dc6a46c8150334e011c36e91aa290380d1
 auth_header  242000100000caa7e212345678
-wire         24220010001234567802092e3f99b6f8b0df5a79
+wire         24220010001234567802092ec0051c134f71d0ca
 wire_len     20
 
 # NUMBER, negative, scale 0x02, tag8
@@ -333,9 +333,9 @@ direction    00
 cipher_id    02
 msg_type     04
 offset       4097
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    fe95db781c725030a5a5257d66c653dc6a46c8150334e011c36e91aa290380d1
 auth_header  242000100100caa7e212345678
-wire         24220010011234567802ffe7c36c94ce5a54fb91
+wire         24220010011234567802ffe74523b817aa6bb05b
 wire_len     20
 
 # NUMBER, zero, scale 0x01, tag8
@@ -347,9 +347,9 @@ direction    00
 cipher_id    02
 msg_type     04
 offset       0
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    fe95db781c725030a5a5257d66c653dc6a46c8150334e011c36e91aa290380d1
 auth_header  242000000000caa7e212345678
-wire         242200000012345678010000cbd2ee39271977d2
+wire         2422000000123456780100001444a92f5c0b1016
 wire_len     20
 
 # SERIES, three readings, tag8
@@ -361,9 +361,9 @@ direction    00
 cipher_id    02
 msg_type     05
 offset       4200
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    fe95db781c725030a5a5257d66c653dc6a46c8150334e011c36e91aa290380d1
 auth_header  252000106800caa7e212345678
-wire         25220010681234567802092e00fa093801c209337b00ee785d8b7b4e
+wire         25220010681234567802092e00fa093801c20933cde8dc1886bfd3dc
 wire_len     28
 
 # MESSAGE, single record, tag8
@@ -375,9 +375,9 @@ direction    00
 cipher_id    02
 msg_type     01
 offset       100
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    fe95db781c725030a5a5257d66c653dc6a46c8150334e011c36e91aa290380d1
 auth_header  212000006400caa7e212345678
-wire         212200006412345678101002dead5ed66fcfc200e390
+wire         212200006412345678101002dead594d1f34aa055164
 wire_len     22
 
 # MESSAGE, three records, mixed formats, tag8
@@ -389,9 +389,9 @@ direction    00
 cipher_id    02
 msg_type     01
 offset       200
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    fe95db781c725030a5a5257d66c653dc6a46c8150334e011c36e91aa290380d1
 auth_header  21200000c800caa7e212345678
-wire         21220000c8123456781010010120200202033ff003040506bfe1927312003067
+wire         21220000c8123456781010010120200202033ff0030405063dcab5b6cf7c8d12
 wire_len     32
 
 # EVENT, one record, tag8
@@ -403,9 +403,9 @@ direction    00
 cipher_id    02
 msg_type     02
 offset       300
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    fe95db781c725030a5a5257d66c653dc6a46c8150334e011c36e91aa290380d1
 auth_header  222000012c00caa7e212345678
-wire         222200012c12345678107001aa96fdc145b5746227
+wire         222200012c12345678107001aac50c4383864eb456
 wire_len     21
 
 # ALARM, one record, tag8
@@ -417,9 +417,9 @@ direction    00
 cipher_id    02
 msg_type     03
 offset       400
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    fe95db781c725030a5a5257d66c653dc6a46c8150334e011c36e91aa290380d1
 auth_header  232000019000caa7e212345678
-wire         232200019012345678109002bbcc048eb8ab9ffdecfd
+wire         232200019012345678109002bbcc79b706745302cb4b
 wire_len     22
 
 # HEARTBEAT, empty payload, tag8
@@ -431,9 +431,9 @@ direction    00
 cipher_id    02
 msg_type     13
 offset       500
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    fe95db781c725030a5a5257d66c653dc6a46c8150334e011c36e91aa290380d1
 auth_header  33200001f400caa7e212345678
-wire         33220001f4123456788fb58e8d9569deaf
+wire         33220001f412345678b7b71a65a0b6d440
 wire_len     17
 
 # EPOCH_ANNOUNCE, collector to node, tag8
@@ -445,9 +445,9 @@ direction    01
 cipher_id    02
 msg_type     10
 offset       600
-epoch_key    58e66d07a25f38ae5ed2f8ded867b2489076fef49dab577a0653af44ffb0c63d
+epoch_key    7a7cbf3ab15ab2d385a9cad77eed2a5d2f22886f4bca6fae4a9d9782394edf14
 auth_header  302000025800caa7e212345678
-wire         30220002581234567800caa7e35b563b1783a902f8
+wire         30220002581234567800caa7e3e7b274d67fc44322
 wire_len     21
 
 # CAPABILITY_ADVERTISE, tag8
@@ -459,9 +459,9 @@ direction    00
 cipher_id    02
 msg_type     14
 offset       700
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    fe95db781c725030a5a5257d66c653dc6a46c8150334e011c36e91aa290380d1
 auth_header  34200002bc00caa7e212345678
-wire         34220002bc12345678010201040201010202d737b7079461c679
+wire         34220002bc123456780102010402010102023e230d80661a128d
 wire_len     26
 
 # NUMBER, positive, scale 0x02, tag16
@@ -473,9 +473,9 @@ direction    00
 cipher_id    03
 msg_type     04
 offset       4096
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  243000100000caa7e212345678
-wire         24320010001234567802092e0a81554dc1ef19aa15832372b1bece41
+wire         24320010001234567802092e8c070673622242dde2f320e5f4fcb9d2
 wire_len     28
 
 # NUMBER, negative, scale 0x02, tag16
@@ -487,9 +487,9 @@ direction    00
 cipher_id    03
 msg_type     04
 offset       4097
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  243000100100caa7e212345678
-wire         24320010011234567802ffe735432fc0741828ecbf4672e889f0ba1b
+wire         24320010011234567802ffe771839478dc30edfa4bfffc79de1f6d9f
 wire_len     28
 
 # NUMBER, zero, scale 0x01, tag16
@@ -501,9 +501,9 @@ direction    00
 cipher_id    03
 msg_type     04
 offset       0
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  243000000000caa7e212345678
-wire         2432000000123456780100006e9e70c4b683cb76745c0dc03f89d478
+wire         243200000012345678010000da53d9705275b67dda2877efebf25ead
 wire_len     28
 
 # SERIES, three readings, tag16
@@ -515,9 +515,9 @@ direction    00
 cipher_id    03
 msg_type     05
 offset       4200
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  253000106800caa7e212345678
-wire         25320010681234567802092e00fa093801c2093326ec810c53f8065485ec38ab07937dea
+wire         25320010681234567802092e00fa093801c20933638cc3eab3165524edb119d7172effb5
 wire_len     36
 
 # MESSAGE, single record, tag16
@@ -529,9 +529,9 @@ direction    00
 cipher_id    03
 msg_type     01
 offset       100
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  213000006400caa7e212345678
-wire         213200006412345678101002deadb1e57a4e769dcf92160d58facbbcc819
+wire         213200006412345678101002deadd9136c630c1fe57171cfcbd1327ef744
 wire_len     30
 
 # MESSAGE, three records, mixed formats, tag16
@@ -543,9 +543,9 @@ direction    00
 cipher_id    03
 msg_type     01
 offset       200
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  21300000c800caa7e212345678
-wire         21320000c8123456781010010120200202033ff0030405068815dafbd0ad366c6b15de5c03950488
+wire         21320000c8123456781010010120200202033ff00304050626cf82727292896cdc65a2d714514d33
 wire_len     40
 
 # EVENT, one record, tag16
@@ -557,9 +557,9 @@ direction    00
 cipher_id    03
 msg_type     02
 offset       300
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  223000012c00caa7e212345678
-wire         223200012c12345678107001aa211b116737f20a39021cbb3de26a0225
+wire         223200012c12345678107001aa735d04a850462a75fd2a8fcc3762f88f
 wire_len     29
 
 # ALARM, one record, tag16
@@ -571,9 +571,9 @@ direction    00
 cipher_id    03
 msg_type     03
 offset       400
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  233000019000caa7e212345678
-wire         233200019012345678109002bbcc3831a1c08e44194fcdc6b03a7a6251d2
+wire         233200019012345678109002bbcc90ee7d357773b420a3d1275b72da3f4a
 wire_len     30
 
 # HEARTBEAT, empty payload, tag16
@@ -585,9 +585,9 @@ direction    00
 cipher_id    03
 msg_type     13
 offset       500
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  33300001f400caa7e212345678
-wire         33320001f4123456782ebcd55ff6dcecbbe2c20a7e536cdf8f
+wire         33320001f4123456780f0b4d8da0efef9961811dc4378bf09e
 wire_len     25
 
 # EPOCH_ANNOUNCE, collector to node, tag16
@@ -599,9 +599,9 @@ direction    01
 cipher_id    03
 msg_type     10
 offset       600
-epoch_key    58e66d07a25f38ae5ed2f8ded867b2489076fef49dab577a0653af44ffb0c63d
+epoch_key    5cd0093605d1880c8a8db0b7222c4cbf319f9fdb5d40a7c36438f9740319be28
 auth_header  303000025800caa7e212345678
-wire         30320002581234567800caa7e3044cb6612eb7e163650d6d6c83bc98d3
+wire         30320002581234567800caa7e3fb8b4136ff8807c53d929b3851e1447d
 wire_len     29
 
 # CAPABILITY_ADVERTISE, tag16
@@ -613,9 +613,9 @@ direction    00
 cipher_id    03
 msg_type     14
 offset       700
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  34300002bc00caa7e212345678
-wire         34320002bc1234567801020104020101020239d6d57385f19aea3f242a47d275515e
+wire         34320002bc123456780102010402010102027563ba9e63bfdadfddb9310e6807c438
 wire_len     34
 
 # boundary: offset 0
@@ -627,9 +627,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       0
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244000000000caa7e212345678
-wire         24420000001234567801000a72c5fe23
+wire         24420000001234567801000ab943d79e
 wire_len     16
 
 # boundary: offset 524287, last tick of the epoch
@@ -641,9 +641,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       524287
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244007ffff00caa7e212345678
-wire         244207ffff1234567801000ae31c91fc
+wire         244207ffff1234567801000ac744d333
 wire_len     16
 
 # boundary: offset 65536, first value past a 16-bit read
@@ -655,9 +655,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       65536
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244001000000caa7e212345678
-wire         24420100001234567801000ac8ccc58f
+wire         24420100001234567801000a09ad1b43
 wire_len     16
 
 # boundary: size 1
@@ -669,9 +669,9 @@ direction    00
 cipher_id    04
 msg_type     01
 offset       1
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  214000000100caa7e212345678
-wire         2142000001123456781010015a9ab0ea17
+wire         2142000001123456781010015aaab52dc2
 wire_len     17
 
 # boundary: size 400 and schema_version 255, both straddling bytes
@@ -683,9 +683,9 @@ direction    00
 cipher_id    04
 msg_type     01
 offset       2
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  214000000200caa7e212345678
-wire         2142000002123456786ff1907777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777781d1c658
+wire         2142000002123456786ff1907777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777794a30b92
 wire_len     416
 
 # boundary: NUMBER scale 0x01 (coarsest), mantissa i16::MAX
@@ -697,9 +697,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       3
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244000000300caa7e212345678
-wire         244200000312345678017fff1f75514e
+wire         244200000312345678017fffc526e4ff
 wire_len     16
 
 # boundary: NUMBER scale 0x07 (finest), mantissa i16::MIN
@@ -711,9 +711,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       4
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244000000400caa7e212345678
-wire         24420000041234567807800080859ae2
+wire         244200000412345678078000db326823
 wire_len     16
 
 # boundary: SERIES delta at 1 tick, the minimum
@@ -725,9 +725,9 @@ direction    00
 cipher_id    04
 msg_type     05
 offset       5
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  254000000500caa7e212345678
-wire         254200000512345678010000000100014ad56262
+wire         2542000005123456780100000001000197eaa9e4
 wire_len     20
 
 # boundary: SERIES delta at 65535 ticks, the maximum
@@ -739,9 +739,9 @@ direction    00
 cipher_id    04
 msg_type     05
 offset       6
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  254000000600caa7e212345678
-wire         254200000612345678010000ffff00010b2f91a7
+wire         254200000612345678010000ffff000193b8a253
 wire_len     20
 
 # boundary: reserved bits 01, must be ignored by receivers
@@ -753,9 +753,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244008000800caa7e212345678
-wire         24420800081234567801000aa2b78160
+wire         24420800081234567801000a1b0ef009
 wire_len     16
 
 # boundary: reserved bits 02, must be ignored by receivers
@@ -767,9 +767,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244010000800caa7e212345678
-wire         24421000081234567801000a7b3163d8
+wire         24421000081234567801000a26d767c9
 wire_len     16
 
 # boundary: reserved bits 03, must be ignored by receivers
@@ -781,9 +781,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244018000800caa7e212345678
-wire         24421800081234567801000aa8cd8f43
+wire         24421800081234567801000a59410384
 wire_len     16
 
 # boundary: reserved bits 04, must be ignored by receivers
@@ -795,9 +795,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244020000800caa7e212345678
-wire         24422000081234567801000a004e28a8
+wire         24422000081234567801000a611e29c6
 wire_len     16
 
 # boundary: reserved bits 05, must be ignored by receivers
@@ -809,9 +809,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244028000800caa7e212345678
-wire         24422800081234567801000a74bcfdf6
+wire         24422800081234567801000a4be06466
 wire_len     16
 
 # boundary: reserved bits 06, must be ignored by receivers
@@ -823,9 +823,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244030000800caa7e212345678
-wire         24423000081234567801000a5bb1abf4
+wire         24423000081234567801000ab165dbaa
 wire_len     16
 
 # boundary: reserved bits 07, must be ignored by receivers
@@ -837,9 +837,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244038000800caa7e212345678
-wire         24423800081234567801000acfd93ce5
+wire         24423800081234567801000a6774560a
 wire_len     16
 
 # boundary: reserved bits 08, must be ignored by receivers
@@ -851,9 +851,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244040000800caa7e212345678
-wire         24424000081234567801000ad88c4c97
+wire         24424000081234567801000a875bb72a
 wire_len     16
 
 # boundary: reserved bits 09, must be ignored by receivers
@@ -865,9 +865,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244048000800caa7e212345678
-wire         24424800081234567801000a891ac731
+wire         24424800081234567801000ad2e3ff06
 wire_len     16
 
 # boundary: reserved bits 0a, must be ignored by receivers
@@ -879,9 +879,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244050000800caa7e212345678
-wire         24425000081234567801000ad0d0aae5
+wire         24425000081234567801000ab8a1d05f
 wire_len     16
 
 # boundary: reserved bits 0b, must be ignored by receivers
@@ -893,9 +893,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244058000800caa7e212345678
-wire         24425800081234567801000a3d45cfc1
+wire         24425800081234567801000af831107a
 wire_len     16
 
 # boundary: reserved bits 0c, must be ignored by receivers
@@ -907,9 +907,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244060000800caa7e212345678
-wire         24426000081234567801000a4fc69848
+wire         24426000081234567801000a301db789
 wire_len     16
 
 # boundary: reserved bits 0d, must be ignored by receivers
@@ -921,9 +921,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244068000800caa7e212345678
-wire         24426800081234567801000a6d0ee84f
+wire         24426800081234567801000a7a247b1d
 wire_len     16
 
 # boundary: reserved bits 0e, must be ignored by receivers
@@ -935,9 +935,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244070000800caa7e212345678
-wire         24427000081234567801000a8f628627
+wire         24427000081234567801000a0500d199
 wire_len     16
 
 # boundary: reserved bits 0f, must be ignored by receivers
@@ -949,9 +949,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244078000800caa7e212345678
-wire         24427800081234567801000a771deebc
+wire         24427800081234567801000a8c6d77e2
 wire_len     16
 
 # boundary: reserved bits 10, must be ignored by receivers
@@ -963,9 +963,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244080000800caa7e212345678
-wire         24428000081234567801000ab2b557d7
+wire         24428000081234567801000a59b9a041
 wire_len     16
 
 # boundary: reserved bits 11, must be ignored by receivers
@@ -977,9 +977,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244088000800caa7e212345678
-wire         24428800081234567801000aabc14d19
+wire         24428800081234567801000a0b3943e5
 wire_len     16
 
 # boundary: reserved bits 12, must be ignored by receivers
@@ -991,9 +991,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244090000800caa7e212345678
-wire         24429000081234567801000ac9a39dd1
+wire         24429000081234567801000ab2837c5e
 wire_len     16
 
 # boundary: reserved bits 13, must be ignored by receivers
@@ -1005,9 +1005,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  244098000800caa7e212345678
-wire         24429800081234567801000a5a3849e6
+wire         24429800081234567801000ae4f5eb2c
 wire_len     16
 
 # boundary: reserved bits 14, must be ignored by receivers
@@ -1019,9 +1019,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440a0000800caa7e212345678
-wire         2442a000081234567801000a1aa7623e
+wire         2442a000081234567801000a57f8a8a2
 wire_len     16
 
 # boundary: reserved bits 15, must be ignored by receivers
@@ -1033,9 +1033,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440a8000800caa7e212345678
-wire         2442a800081234567801000a9ebb37fe
+wire         2442a800081234567801000a094c468b
 wire_len     16
 
 # boundary: reserved bits 16, must be ignored by receivers
@@ -1047,9 +1047,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440b0000800caa7e212345678
-wire         2442b000081234567801000a2ffd6304
+wire         2442b000081234567801000a6efcb204
 wire_len     16
 
 # boundary: reserved bits 17, must be ignored by receivers
@@ -1061,9 +1061,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440b8000800caa7e212345678
-wire         2442b800081234567801000a5fada713
+wire         2442b800081234567801000a3e25d319
 wire_len     16
 
 # boundary: reserved bits 18, must be ignored by receivers
@@ -1075,9 +1075,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440c0000800caa7e212345678
-wire         2442c000081234567801000adf5de7aa
+wire         2442c000081234567801000ae6b435a2
 wire_len     16
 
 # boundary: reserved bits 19, must be ignored by receivers
@@ -1089,9 +1089,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440c8000800caa7e212345678
-wire         2442c800081234567801000aa07e3cd7
+wire         2442c800081234567801000a36ef43fb
 wire_len     16
 
 # boundary: reserved bits 1a, must be ignored by receivers
@@ -1103,9 +1103,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440d0000800caa7e212345678
-wire         2442d000081234567801000a07d9e170
+wire         2442d000081234567801000a1ea18f48
 wire_len     16
 
 # boundary: reserved bits 1b, must be ignored by receivers
@@ -1117,9 +1117,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440d8000800caa7e212345678
-wire         2442d800081234567801000a60f9ba44
+wire         2442d800081234567801000a80ec9b9f
 wire_len     16
 
 # boundary: reserved bits 1c, must be ignored by receivers
@@ -1131,9 +1131,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440e0000800caa7e212345678
-wire         2442e000081234567801000a663fad75
+wire         2442e000081234567801000a685d0922
 wire_len     16
 
 # boundary: reserved bits 1d, must be ignored by receivers
@@ -1145,9 +1145,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440e8000800caa7e212345678
-wire         2442e800081234567801000a9ed3a976
+wire         2442e800081234567801000a4257b079
 wire_len     16
 
 # boundary: reserved bits 1e, must be ignored by receivers
@@ -1159,9 +1159,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440f0000800caa7e212345678
-wire         2442f000081234567801000a804d7c49
+wire         2442f000081234567801000aabaf6633
 wire_len     16
 
 # boundary: reserved bits 1f, must be ignored by receivers
@@ -1173,9 +1173,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       8
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  2440f8000800caa7e212345678
-wire         2442f800081234567801000a13f04914
+wire         2442f800081234567801000aedabca3f
 wire_len     16
 
 # cipher 0x03: nonce pair, offset 10
@@ -1187,9 +1187,9 @@ direction    00
 cipher_id    03
 msg_type     04
 offset       10
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  243000000a00caa7e212345678
-wire         243200000a1234567801000a8d52b202788eeed580ac9b5cb3c56e0e
+wire         243200000a1234567801000acacc4d067bf4746ee5d99b2237803463
 wire_len     28
 
 # cipher 0x03: nonce pair, offset 11 (same epoch_key, distinct nonce)
@@ -1201,9 +1201,9 @@ direction    00
 cipher_id    03
 msg_type     04
 offset       11
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    cbde4e0f755c8456ac0e741c1611b0784b7710590d1dd3ebcd02b72e31341648
 auth_header  243000000b00caa7e212345678
-wire         243200000b1234567801000ad3a4a374aa05d143cb9251a5c6504338
+wire         243200000b1234567801000a49ad7f4f3d9f74e314a4a04f981acfbe
 wire_len     28
 
 # reject: datagram shorter than header + tag
@@ -1215,7 +1215,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             24120010001234567802092e51c98b042e3699
+wire             24120010001234567802092e4aac441b60507e
 wire_len         19
 
 # reject: unsupported version 2
@@ -1227,7 +1227,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             44120010001234567802092e51c98b042e369946
+wire             44120010001234567802092e4aac441b60507ec9
 wire_len         20
 
 # reject: msg_type 0x00 is reserved
@@ -1239,7 +1239,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             20120010001234567802092e51c98b042e369946
+wire             20120010001234567802092e4aac441b60507ec9
 wire_len         20
 
 # reject: unimplemented msg_type 0x06
@@ -1251,7 +1251,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             26120010001234567802092e51c98b042e369946
+wire             26120010001234567802092e4aac441b60507ec9
 wire_len         20
 
 # reject: sender not provisioned with the receiver
@@ -1263,7 +1263,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             2412001000deadbeef02092e436c928519471155
+wire             2412001000deadbeef02092e4a276a8179e221b6
 wire_len         20
 
 # reject: cipher_id differs from the configured suite
@@ -1275,7 +1275,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 02
 direction        00
-wire             24220010001234567802092e51c98b042e369946
+wire             24220010001234567802092e4aac441b60507ec9
 wire_len         20
 
 # reject: epoch_low outside the acceptance window
@@ -1287,7 +1287,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             24150010001234567802092e51c98b042e369946
+wire             24150010001234567802092e4aac441b60507ec9
 wire_len         20
 
 # reject: tag does not verify
@@ -1299,7 +1299,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             24120010001234567802092e51c98b042e3699b9
+wire             24120010001234567802092e4aac441b60507e36
 wire_len         20
 
 # reject: replayed datagram_offset
@@ -1312,7 +1312,7 @@ receiver_epoch   13281250
 configured_cipher 01
 direction        00
 seen_offsets     4096
-wire             24120010001234567802092e51c98b042e369946
+wire             24120010001234567802092e4aac441b60507ec9
 wire_len         20
 
 # reject: offset at or below the window
@@ -1325,7 +1325,7 @@ receiver_epoch   13281250
 configured_cipher 01
 direction        00
 seen_offsets     100000
-wire             24120000321234567802092e19f040fd1605fe11
+wire             24120000321234567802092ed7ba44545d91c1b0
 wire_len         20
 
 # reject: payload shorter than one record header
@@ -1337,7 +1337,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             211200100012345678013b10b984c33005c3
+wire             21120010001234567801548050ec827869ea
 wire_len         18
 
 # reject: trailing fragment of fewer than 3 bytes
@@ -1349,7 +1349,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             2112001000123456781010015aaabb18afdb98775f0801
+wire             2112001000123456781010015aaabbb628befb80af5b59
 wire_len         23
 
 # reject: record size overruns the payload
@@ -1361,7 +1361,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             211200100012345678101fff5a919dbd25532fce7c
+wire             211200100012345678101fff5a25b1b71e373a425c
 wire_len         21
 
 # reject: record size 0
@@ -1373,7 +1373,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             2112001000123456781010005a66331dfdd2bcf596
+wire             2112001000123456781010005ac0ec43bb9959c5af
 wire_len         21
 
 # reject: parse ends past the payload boundary
@@ -1385,7 +1385,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             2112001000123456781010015a101fffb4ccbfc3e36d236b
+wire             2112001000123456781010015a101fff8b0b9aee6f480a7f
 wire_len         24
 
 # reject: EVENT carries two records
@@ -1397,7 +1397,7 @@ receiver_sender  12345678
 receiver_epoch   13281250
 configured_cipher 01
 direction        00
-wire             2212001000123456781010015a102001229a79553fdd88e690
+wire             2212001000123456781010015a10200122c128abf0131d8bb7
 wire_len         25
 
 # framing: fixed-width layout size mismatch skips the record, not the datagram
@@ -1411,9 +1411,9 @@ msg_type     01
 offset       3
 fixed_width  8
 layout        01 01
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  214000000300caa7e212345678
-wire         2142000003123456781010081111111111111111101006222222222222b149fb81
+wire         21420000031234567810100811111111111111111010062222222222222363a68c
 wire_len     33
 
 # boundary: size 4095, the largest a record size field can name
@@ -1425,9 +1425,9 @@ direction    00
 cipher_id    04
 msg_type     01
 offset       2
-epoch_key    cf2819883ae2e26ddf4d7e0766fd91c3b11184a00775a3e01c923cf3768e8581
+epoch_key    956292bc1966944246e9524ed6da9368da84cbda42cb739693f1c6be7a99c48e
 auth_header  214000000200caa7e212345678
-wire         2142000002123456786fffff7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777772155aa59
+wire         2142000002123456786fffff77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777779edfcc7
 wire_len     4111
 
 # boundary: first datagram of a new epoch
@@ -1439,9 +1439,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       4096
-epoch_key    0b3078bf8f521965815328876604a9aa44655be25792b8134642230fbf5b9f8a
+epoch_key    02047eb9ee7029848c19c0f114937ef7169104ed9789a560921b8b7b7fcaeb8d
 auth_header  244000100000caa7e312345678
-wire         24430010001234567801000a3d263667
+wire         24430010001234567801000abb3d3047
 wire_len     16
 
 # boundary: preceding-epoch datagram after an epoch change
@@ -1454,9 +1454,9 @@ direction    00
 cipher_id    04
 msg_type     04
 offset       4096
-epoch_key    92747c3988cefed0734f393ce971fc8b875b63b7da6e31c6e01b442171ae4d0a
+epoch_key    95c76cc1cfa70e613b452822ec4db38fa0c9162a2521693180e23b416b93155c
 auth_header  244000100000caa7e112345678
-wire         24410010001234567801000a5c1bbb15
+wire         24410010001234567801000a6ab21ba3
 wire_len     16
 
 # SERIES payloads, validated in isolation against the anchor

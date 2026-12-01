@@ -389,10 +389,50 @@ fn main() -> ExitCode {
 mod tests {
     use super::*;
 
+    /// Lowercase hex, no separators — the vector format of §14.1.
+    fn hex_lower(b: &[u8]) -> String {
+        b.iter().map(|x| format!("{x:02x}")).collect()
+    }
+
     #[test]
     fn accepts_a_known_good_vector() {
-        let line = r#"{ "name": "t", "kind": "accept", "device_secret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f", "sender_id": "12345678", "epoch_id": 13281250, "direction": "00", "cipher_id": "01", "msg_type": "04", "offset": 4096, "wire": "24120010001234567802092e51c98b042e369946", "wire_len": 20 }"#;
-        assert_eq!(verdict(line), "PASS");
+        // Built through the crate's own encode path rather than freezing a
+        // hand-copied MAC, so a key-derivation change cannot strand this
+        // test: what it asserts is that decode accepts what encode produced.
+        let secret = DeviceSecret::new([
+            0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d,
+            0x0e, 0x0f, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b,
+            0x1c, 0x1d, 0x1e, 0x1f,
+        ]);
+        let dg = Datagram::number(
+            CipherId::HmacSha256T64,
+            0x12345678,
+            13_281_250,
+            4096,
+            4,
+            4096 + 3,
+        )
+        .unwrap();
+        let wire = dg
+            .encode(&secret, 13_281_250, Direction::NodeToCollector, 65535)
+            .unwrap();
+        let m: HashMap<String, String> = HashMap::from([
+            ("name".into(), "t".into()),
+            ("kind".into(), "accept".into()),
+            (
+                "device_secret".into(),
+                "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f".into(),
+            ),
+            ("sender_id".into(), "12345678".into()),
+            ("epoch_id".into(), "13281250".into()),
+            ("direction".into(), "00".into()),
+            ("cipher_id".into(), "01".into()),
+            ("msg_type".into(), "04".into()),
+            ("offset".into(), "4096".into()),
+            ("wire".into(), hex_lower(&wire)),
+            ("wire_len".into(), wire.len().to_string()),
+        ]);
+        assert_eq!(verdict_of(&m), "PASS");
     }
 
     #[test]

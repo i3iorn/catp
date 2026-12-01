@@ -1375,14 +1375,22 @@ PRK = HKDF-Extract(salt = "", IKM = device_secret)
 
 epoch_key = HKDF-Expand(
     PRK,
-    info = "CATP1" || sender_id || epoch_id || direction,
+    info = "CATP1" || cipher_id || sender_id || epoch_id || direction,
     L    = 32
 )
 ```
 
-where `sender_id` is 4 bytes, `epoch_id` is the full 32-bit value, and
-`direction` is one byte: `0x00` for node-to-collector, `0x01` for
-collector-to-node. HKDF is as defined in RFC 5869, instantiated with SHA-256.
+where `cipher_id` is one byte (Section 8.2), `sender_id` is 4 bytes,
+`epoch_id` is the full 32-bit value, and `direction` is one byte: `0x00`
+for node-to-collector, `0x01` for collector-to-node. HKDF is as defined
+in RFC 5869, instantiated with SHA-256.
+
+The `cipher_id` input domain-separates the derivation. Section 8.3
+permits a receiver to accept a configured pair of suites during a
+migration, so one `epoch_id` can materialize under two different
+algorithms at the same time; deriving each cipher's key with its own
+`cipher_id` input keeps that pair of keys independent rather than
+reusing the same 32 bytes across algorithms.
 
 A second key, used only for cold-start time recovery and derived without any
 epoch input, is specified in Section 11.2.

@@ -359,7 +359,9 @@ impl Datagram {
             });
         }
         let plen = self.payload_into(&mut out[HEADER_LEN..HEADER_LEN + self.payload_len()])?;
-        let key = secret.epoch_key(self.sender_id, epoch_id, dir);
+        let cipher =
+            CipherId::from_u8(self.cipher_id).ok_or(Error::CipherUnimplemented(self.cipher_id))?;
+        let key = secret.epoch_key(self.sender_id, epoch_id, dir, cipher);
         out[..HEADER_LEN].copy_from_slice(&self.header_bytes());
         // The payload just written lives in `out`; authenticating header image
         // plus payload in place is what `mac_parts` exists for (issue #83).
@@ -688,7 +690,7 @@ pub fn decode<const WORDS: usize>(
         records: Vec::new(),
         raw: Vec::new(),
     };
-    let key = peer.secret.epoch_key(sender_id, epoch_id, dir);
+    let key = peer.secret.epoch_key(sender_id, epoch_id, dir, cipher);
     let mut signed = Vec::with_capacity(13 + payload.len());
     signed.extend_from_slice(&out.auth_header(epoch_id));
     signed.extend_from_slice(payload);

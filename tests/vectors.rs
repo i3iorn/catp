@@ -199,7 +199,7 @@ fn every_accept_vector_verifies_and_reencodes() {
 
         // The published epoch_key and auth_header must match what we derive.
         assert_eq!(
-            secret.epoch_key(sender_id, enc_epoch, dir).to_vec(),
+            secret.epoch_key(sender_id, enc_epoch, dir, cipher).to_vec(),
             unhex(&m["epoch_key"]),
             "epoch_key drifted"
         );

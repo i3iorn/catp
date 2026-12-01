@@ -430,22 +430,36 @@ impl DeviceSecret {
         &self.0
     }
 
-    /// `epoch_key = HKDF-Expand(PRK, "CATP1" || sender_id || epoch_id || direction, 32)`
+    /// `epoch_key = HKDF-Expand(PRK, "CATP1" || cipher_id || sender_id || epoch_id || direction, 32)`
+    ///
+    /// `cipher_id` domain-separates the derivation: Section 8.3's suite
+    /// migration lets one epoch key materialize under two different
+    /// algorithms at the same time (HMAC-SHA256 key, ChaCha20-Poly1305 key,
+    /// with the SipHash key a strict prefix of the HMAC key), and mixing the
+    /// cipher into the info string keeps each algorithm's key distinct.
     ///
     /// Returned wrapped in [`Zeroizing`] so the derived key -- as sensitive as
     /// the secret it came from for the epoch it names -- doesn't outlive its
     /// last use unzeroized either.
-    pub fn epoch_key(&self, sender_id: u32, epoch_id: u32, dir: Direction) -> Zeroizing<[u8; 32]> {
+    pub fn epoch_key(
+        &self,
+        sender_id: u32,
+        epoch_id: u32,
+        dir: Direction,
+        cipher: CipherId,
+    ) -> Zeroizing<[u8; 32]> {
         let hk = Hkdf::<Sha256>::new(None, &self.0);
         // Built on the stack: `alloc` is linked, but key derivation runs on
         // every datagram, so keeping the info buffer out of the heap is the
         // kind of thing a constrained node cannot afford to give back (issue
-        // #83). 5 "CATP1" + 4 sender + 4 epoch + 1 direction = 14 bytes.
-        let mut info = [0u8; 14];
+        // #83). 5 "CATP1" + 1 cipher + 4 sender + 4 epoch + 1 direction
+        // = 15 bytes.
+        let mut info = [0u8; 15];
         info[..5].copy_from_slice(b"CATP1");
-        info[5..9].copy_from_slice(&sender_id.to_be_bytes());
-        info[9..13].copy_from_slice(&epoch_id.to_be_bytes());
-        info[13] = dir as u8;
+        info[5] = cipher as u8;
+        info[6..10].copy_from_slice(&sender_id.to_be_bytes());
+        info[10..14].copy_from_slice(&epoch_id.to_be_bytes());
+        info[14] = dir as u8;
         let mut okm = [0u8; 32];
         hk.expand(&info, &mut okm)
             .expect("32 is a valid HKDF length");
@@ -1086,13 +1100,20 @@ mod tests {
     #[test]
     fn epoch_key_separates_direction_and_sender() {
         let s = DeviceSecret::new([7u8; 32]);
-        let a = s.epoch_key(1, 5, Direction::NodeToCollector);
-        let b = s.epoch_key(1, 5, Direction::CollectorToNode);
-        let c = s.epoch_key(2, 5, Direction::NodeToCollector);
-        let d = s.epoch_key(1, 6, Direction::NodeToCollector);
+        let a = s.epoch_key(1, 5, Direction::NodeToCollector, CipherId::HmacSha256T32);
+        let b = s.epoch_key(1, 5, Direction::CollectorToNode, CipherId::HmacSha256T32);
+        let c = s.epoch_key(2, 5, Direction::NodeToCollector, CipherId::HmacSha256T32);
+        let d = s.epoch_key(1, 6, Direction::NodeToCollector, CipherId::HmacSha256T32);
         assert_ne!(a, b);
         assert_ne!(a, c);
         assert_ne!(a, d);
+        // Cipher domain separation: Section 8.3's migration window runs one
+        // epoch key under two algorithms at once, so each cipher must get
+        // its own key material.
+        let e = s.epoch_key(1, 5, Direction::NodeToCollector, CipherId::HmacSha256T64);
+        let f = s.epoch_key(1, 5, Direction::NodeToCollector, CipherId::ChaCha20Poly1305);
+        assert_ne!(a, e, "SipHash must not share a key with the HMAC cipher");
+        assert_ne!(a, f);
         // Time keys are distinct from every epoch key and from each other.
         let tq = s.time_key(1, Direction::NodeToCollector);
         let ta = s.time_key(1, Direction::CollectorToNode);
@@ -1119,7 +1140,8 @@ mod tests {
         // would fail to compile if the return type ever regressed to a plain
         // array.
         let s = DeviceSecret::new([1u8; 32]);
-        let _k: zeroize::Zeroizing<[u8; 32]> = s.epoch_key(1, 1, Direction::NodeToCollector);
+        let _k: zeroize::Zeroizing<[u8; 32]> =
+            s.epoch_key(1, 1, Direction::NodeToCollector, CipherId::HmacSha256T32);
         let _t: zeroize::Zeroizing<[u8; 32]> = s.time_key(1, Direction::NodeToCollector);
     }
 

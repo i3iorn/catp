@@ -86,7 +86,8 @@ fn accept_fixed_width(
     let wire = dg
         .encode(secret, epoch, dir, 65535)
         .expect("vector must encode");
-    let key = secret.epoch_key(dg.sender_id, epoch, dir);
+    let cipher = CipherId::from_u8(dg.cipher_id).expect("vector cipher implemented");
+    let key = secret.epoch_key(dg.sender_id, epoch, dir, cipher);
     let auth_header = dg.auth_header(epoch);
     println!("# {name}");
     println!("kind         accept");
@@ -146,7 +147,8 @@ fn accept_cross(
     let wire = dg
         .encode(secret, enc_epoch, dir, 65535)
         .expect("vector must encode");
-    let key = secret.epoch_key(dg.sender_id, enc_epoch, dir);
+    let cipher = CipherId::from_u8(dg.cipher_id).expect("vector cipher implemented");
+    let key = secret.epoch_key(dg.sender_id, enc_epoch, dir, cipher);
     let auth_header = dg.auth_header(enc_epoch);
     println!("# {name}");
     println!("kind         accept");
@@ -296,7 +298,7 @@ fn authentic_with_payload(
     payload: &[u8],
 ) -> Vec<u8> {
     let cipher = CipherId::from_u8(d.cipher_id).expect("vector cipher implemented");
-    let key = secret.epoch_key(d.sender_id, epoch, dir);
+    let key = secret.epoch_key(d.sender_id, epoch, dir, cipher);
     let mut signed = Vec::new();
     signed.extend_from_slice(&d.auth_header(epoch));
     signed.extend_from_slice(payload);
