@@ -1,5 +1,7 @@
 # CATP — Compact Authenticated Telemetry Protocol
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 Authenticated, connectionless telemetry over UDP. No handshake, no round trips,
 no encryption.
 
@@ -217,4 +219,4 @@ Open issues are tracked on GitHub. Found a vulnerability? See
 
 ## Licence
 
-Apache-2.0. See [LICENSE](LICENSE).
+MIT + No Capture License (MITNC-1.1). See [LICENSE](LICENSE).
